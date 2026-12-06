@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BriefReady — Turn Vague Client Requests into Clear Project Briefs</title>
+    <meta
+      name="description"
+      content="Paste a messy client email, chat message, or call notes and get an editable 9-point project brief tagged Confirmed, Unclear, or Missing, plus client clarification questions."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BR</span>
+          <div>
+            <h1 class="brand-title">BriefReady</h1>
+            <p class="brand-subtitle">
+              Turn vague client messages into handoff-ready project briefs
+            </p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="badge-offline" title="Runs locally in your browser with no API key">
+            Local Rule Engine · No API Key
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="step-bar-wrap" aria-label="Workflow steps">
+      <div class="container">
+        <ol class="step-bar" id="step-bar">
+          <li class="step-item">
+            <button
+              type="button"
+              class="step-button is-active"
+              data-step="1"
+              data-target="step-1-section"
+              aria-current="step"
+            >
+              <span class="step-num" aria-hidden="true">1</span>
+              <span class="step-label">Paste request</span>
+            </button>
+          </li>
+          <li class="step-item">
+            <button
+              type="button"
+              class="step-button"
+              data-step="2"
+              data-target="step-2-section"
+            >
+              <span class="step-num" aria-hidden="true">2</span>
+              <span class="step-label">Review and edit brief</span>
+            </button>
+          </li>
+          <li class="step-item">
+            <button
+              type="button"
+              class="step-button"
+              data-step="3"
+              data-target="step-3-section"
+            >
+              <span class="step-num" aria-hidden="true">3</span>
+              <span class="step-label">Send client questions</span>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <main id="main-content" class="container main-content">
+      <section id="step-1-section" class="card input-card" aria-labelledby="input-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="input-heading">1. Paste client request</h2>
+            <p class="section-desc">
+              Paste an email, WhatsApp/Slack message, or rough call notes. BriefReady checks 9
+              essential project areas locally in your browser.
+            </p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="request-input" class="input-label">
+            Client email, chat message, or call notes
+          </label>
+          <textarea
+            id="request-input"
+            class="request-textarea"
+            rows="7"
+            placeholder="Example: Hi team, we need a modern website for our bakery to sell cakes online, ready soon before the festival season, with offers etc..."
+          ></textarea>
+          <div class="input-meta-row">
+            <span id="input-hint" class="muted-text">
+              Tip: Press Ctrl+Enter (Cmd+Enter on Mac) to generate the brief.
+            </span>
+            <span id="input-stats" class="muted-text" aria-live="polite">0 characters</span>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="generate-btn" class="btn btn-primary">
+            Generate brief
+          </button>
+          <button type="button" id="example-btn" class="btn btn-secondary">
+            Use example
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">
+            Clear
+          </button>
+        </div>
+
+        <p id="input-feedback" class="feedback-line" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="results-section" class="results-section" hidden aria-label="Generated project brief">
+        <section class="card summary-card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="sr-only">Brief summary and readiness</h2>
+          <div class="summary-grid">
+            <div class="project-name-wrap">
+              <label for="project-name-input" class="input-label">Project name</label>
+              <input
+                type="text"
+                id="project-name-input"
+                class="text-input project-name-input"
+                value="Untitled Client Brief"
+                maxlength="120"
+              />
+            </div>
+
+            <div class="readiness-wrap">
+              <div class="readiness-header">
+                <span class="input-label">Brief readiness</span>
+                <span id="readiness-score-text" class="readiness-score-text">0%</span>
+              </div>
+              <div
+                id="readiness-progressbar"
+                class="progress-track"
+                role="progressbar"
+                aria-label="Brief readiness score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="readiness-fill" class="progress-fill"></div>
+              </div>
+              <div class="readiness-footer">
+                <span id="readiness-verdict" class="readiness-verdict">
+                  Not ready, send questions first
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="counts-row" aria-label="Field status counts">
+            <span id="count-confirmed" class="count-pill count-pill--confirmed">
+              ✓ 0 Confirmed
+            </span>
+            <span id="count-unclear" class="count-pill count-pill--unclear">
+              ? 0 Unclear
+            </span>
+            <span id="count-missing" class="count-pill count-pill--missing">
+              ! 0 Missing
+            </span>
+          </div>
+        </section>
+
+        <div class="workspace-grid">
+          <section
+            id="step-2-section"
+            class="brief-column"
+            aria-labelledby="brief-heading"
+          >
+            <div class="column-header">
+              <div>
+                <h2 id="brief-heading">2. Review and edit brief</h2>
+                <p class="section-desc">
+                  Edit any extracted note directly. Click a status chip to cycle
+                  <strong>Confirmed → Unclear → Missing</strong>.
+                </p>
+              </div>
+            </div>
+            <div id="brief-cards" class="brief-cards"></div>
+          </section>
+
+          <aside
+            id="step-3-section"
+            class="questions-column"
+            aria-labelledby="questions-heading"
+          >
+            <div class="card questions-card">
+              <div class="column-header questions-header">
+                <div>
+                  <h2 id="questions-heading">3. Send client questions</h2>
+                  <p class="section-desc">
+                    Built automatically from Unclear and Missing fields. Questions vanish when
+                    a field is marked Confirmed.
+                  </p>
+                </div>
+                <span id="questions-count-pill" class="count-pill count-pill--neutral">
+                  0 questions
+                </span>
+              </div>
+
+              <div id="questions-list" class="questions-list"></div>
+
+              <form id="add-question-form" class="add-question-form" novalidate>
+                <label for="custom-question-input" class="input-label">
+                  Add your own question
+                </label>
+                <div class="add-question-row">
+                  <input
+                    type="text"
+                    id="custom-question-input"
+                    class="text-input"
+                    placeholder="e.g., Will you provide product photography?"
+                  />
+                  <button type="submit" class="btn btn-secondary">Add</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card export-card" aria-labelledby="export-heading">
+              <h3 id="export-heading" class="export-title">Export &amp; share</h3>
+              <p class="section-desc">
+                Copy the structured brief, copy a polite client follow-up email, or download a
+                Markdown file.
+              </p>
+
+              <div class="export-actions">
+                <button type="button" id="copy-brief-btn" class="btn btn-secondary">
+                  Copy brief
+                </button>
+                <button type="button" id="copy-email-btn" class="btn btn-primary">
+                  Copy client email
+                </button>
+                <button type="button" id="download-md-btn" class="btn btn-ghost">
+                  Download brief (.md)
+                </button>
+              </div>
+
+              <p id="export-status" class="feedback-line" role="status" aria-live="polite"></p>
+
+              <div id="clipboard-fallback" class="fallback-box" hidden>
+                <div class="fallback-header">
+                  <label for="fallback-textarea" class="input-label">
+                    Clipboard blocked — select and copy manually (Ctrl+C / Cmd+C)
+                  </label>
+                  <button type="button" id="fallback-close-btn" class="btn btn-small btn-ghost">
+                    Close
+                  </button>
+                </div>
+                <textarea
+                  id="fallback-textarea"
+                  class="fallback-textarea"
+                  rows="8"
+                  readonly
+                ></textarea>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>BriefReady · Code Astra India 2026 · Team Vihnu_priya</span>
+        <span id="ai-mode-note" class="muted-text"></span>
+      </div>
+    </footer>
+
+    <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

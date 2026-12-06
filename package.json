@@ -1,0 +1,22 @@
+{
+  "name": "briefready",
+  "version": "1.0.0",
+  "description": "Turn vague client requests into structured, editable project briefs with status tags and ready-to-send clarification questions.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node -e \"import('node:http').then(async ({createServer})=>{const fs=await import('node:fs');const path=await import('node:path');const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/markdown; charset=utf-8','.svg':'image/svg+xml','.png':'image/png'};const port=Number(process.env.PORT)||3000;createServer((req,res)=>{const cleanUrl=(req.url||'/').split('?')[0];const rel=cleanUrl==='/'?'index.html':cleanUrl.replace(/^\\/+/,'');const filePath=path.resolve(process.cwd(),rel);if(!filePath.startsWith(process.cwd())||!fs.existsSync(filePath)||fs.statSync(filePath).isDirectory()){res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found');return;}const ext=path.extname(filePath).toLowerCase();res.writeHead(200,{'Content-Type':mime[ext]||'application/octet-stream'});fs.createReadStream(filePath).pipe(res);}).listen(port,()=>console.log('BriefReady running at http://localhost:'+port));})\""
+  },
+  "keywords": [
+    "project-brief",
+    "client-onboarding",
+    "requirements-analysis",
+    "freelance",
+    "agency-tools"
+  ],
+  "author": "Vihnu_priya (Poornananda Kodancha)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
